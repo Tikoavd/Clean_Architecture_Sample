@@ -1,12 +1,10 @@
 package com.architecture.feature.home.presentation.home.mvi
 
-import androidx.compose.runtime.Stable
 import com.architecture.core.presentation.mvi.MviAction
 import com.architecture.feature.home.presentation.models.CategoryUI
 import com.architecture.feature.home.presentation.models.ProductStatisticsUI
 import com.architecture.feature.home.presentation.models.ProductUI
 
-@Stable
 sealed interface HomeAction : MviAction {
 
     data class UpdateProducts(val products: List<ProductUI>) : HomeAction

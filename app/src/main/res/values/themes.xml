@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="Theme.CleanArchitecture" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.CleanArchitecture" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#FF0D91F5</item>
+        <item name="colorPrimaryVariant">#FF1565C0</item>
+        <item name="colorPrimaryContainer">#FFCDE8E1</item>
+        <item name="colorOnPrimary">#FFFFFFFF</item>
+        <item name="colorSecondary">#FFB5BBB9</item>
+        <item name="colorOnSecondary">#FFFFFFFF</item>
+        <item name="colorOutline">#FFDEDEDE</item>
+        <item name="colorOnPrimaryFixedVariant">#FF7F8585</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
 </resources>

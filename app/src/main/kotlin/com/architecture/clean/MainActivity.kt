@@ -1,67 +1,16 @@
 package com.architecture.clean
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
-import androidx.activity.compose.LocalActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
-import com.architecture.navigation.RootNavHost
-import com.architecture.core.presentation.ui.theme.CleanArchitectureTheme
+import androidx.appcompat.app.AppCompatActivity
+import com.architecture.clean.databinding.ActivityMainBinding
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            CleanArchitectureTheme {
-                UpdateSystemBars(isSystemInDarkTheme())
-                Scaffold(
-                    modifier = Modifier
-                        .fillMaxSize()
-                ) { paddingValues ->
-
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(paddingValues)
-                    ) {
-                        RootNavHost()
-                    }
-                }
-            }
-        }
-    }
-
-
-    @Composable
-    fun UpdateSystemBars(
-        darkMode: Boolean,
-    ) {
-        val activity = (LocalActivity.current as ComponentActivity)
-        DisposableEffect(darkMode) {
-            val barStyle = when (darkMode) {
-                true -> SystemBarStyle.dark(Color.Transparent.toArgb())
-                false -> SystemBarStyle.light(
-                    Color.Transparent.toArgb(),
-                    Color.Transparent.toArgb()
-                )
-            }
-            activity.enableEdgeToEdge(
-                statusBarStyle = barStyle,
-                navigationBarStyle = barStyle
-            )
-            onDispose { }
-        }
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
     }
 }
